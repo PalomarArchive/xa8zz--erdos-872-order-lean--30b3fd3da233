@@ -1,0 +1,43 @@
+Quantitative bounds for the primitive-set game of Erdős Problem 872
+Copyright 2026 Om Buddhdev
+
+This repository is licensed under the Apache License, Version 2.0.
+
+The game definitions and selected arithmetic and robust-game lemmas are
+adapted from FormalConjectures/ErdosProblems/872.lean in Formal Conjectures:
+
+  https://github.com/google-deepmind/formal-conjectures/tree/3bc39c3ca064f803f3c959ece04039846e6b3b33
+  https://github.com/miraleung/formal-conjectures/tree/000affb1e9dbc719f8521dc0e4e5251e9c46dfbb
+
+Copyright 2026 The Formal Conjectures Authors. Apache License, Version 2.0.
+The excerpts have been split into modules, the imports and annotations
+changed, and the root sweep adapted to allow variable weights.
+
+The quantitative proofs adapt Lean code from:
+
+  https://github.com/xa8zz/erdos-harness/tree/517ade9a9495c13c12e889a2a30cf04ded04002a/erdos-872/order-run
+  https://github.com/xa8zz/erdos-harness/tree/d935bf5e87e9ddee9989bf5b8e4feb7bfc46327d/erdos-872/order-run
+
+The original code carries the following notice:
+
+MIT License
+
+Copyright (c) 2026 Om Buddhdev
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
