@@ -69,7 +69,7 @@ lemma selfRough_comparable_of_lcm_le {N s t : ℕ}
     have hlcm0 : Nat.lcm a b ≠ 0 := Nat.lcm_ne_zero ha0 hb0
     rw [← Nat.factorization_le_iff_dvd hap0 hlcm0, Finsupp.le_def]
     intro q
-    rw [Nat.factorization_mul ha0 hp_prime.ne_zero, Finsupp.add_apply,
+    rw [Nat.factorization_mul ha0 hp_prime.ne_zero, add_apply,
       Nat.factorization_lcm ha0 hb0, Finsupp.sup_apply]
     by_cases hqp : q = p
     · subst hqp

@@ -130,13 +130,13 @@ private lemma dyadic_layer (y : ℝ) (K : ℕ) :
   | succ K ih =>
     rw [sum_range_succ, ← add_assoc]
     by_cases h : (2 : ℝ) ^ K ≤ y
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rw [min_eq_right h] at ih
       have ht := min_le_right y ((2 : ℝ) ^ (K + 1))
       rw [pow_succ]
       rw [pow_succ] at ht
       linarith
-    · rw [if_neg h, add_zero]
+    · rw [ite_eq_right h, add_zero]
       rw [min_eq_left (le_of_not_ge h)] at ih
       exact (min_le_left _ _).trans ih
 

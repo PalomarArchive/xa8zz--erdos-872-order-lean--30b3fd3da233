@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos872.both_log_bound",
+    "Erdos872.both_log_power",
+    "Erdos872.L_log_power",
+    "Erdos872.not_eventually_linear",
+    "Erdos872.not_eventually_half",
+    "OrderAudit.upper_half_real",
+    "OrderAudit.shortFirst_sum",
+    "OrderAudit.growing_rank_lower",
+    "OrderAudit.short_growing_rank_lower",
+    "OrderAudit.dominates_loglog",
+    "OrderAudit.short_dominates_loglog"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

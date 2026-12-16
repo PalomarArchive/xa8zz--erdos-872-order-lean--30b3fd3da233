@@ -27,7 +27,7 @@ theorem V_le_of_budget {rate : ℕ → ℕ → ℝ} (budget : Budget rate)
     (N b : ℕ) (hb : 1 ≤ b) : (V b N : ℝ) ≤ rate b N := by
   classical
   induction N using Nat.strong_induction_on generalizing b with
-  | h N ih =>
+  | ind N ih =>
     rcases budget N b hb with trivial | ⟨R, m, hRN, hsep, hsmall, hm, pay⟩
     · exact (Nat.cast_le.mpr (V_le_N b N)).trans trivial
     · let W := fun r => V (b+1) (N/r)

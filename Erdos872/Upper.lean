@@ -202,7 +202,7 @@ lemma elementary_cover : CoverEstimate 44 := by
   have he : exp (3/10 * 9) ≤ 27 := by
     calc
       _ ≤ exp ((3:ℕ) * 1) := exp_le_exp.mpr (by norm_num)
-      _ = (exp 1) ^ 3 := exp_nat_mul _ _
+      _ = (exp 1) ^ 3 := exp_natCast_mul _ _
       _ ≤ (3:ℝ) ^ 3 := pow_le_pow_left₀ (exp_pos _).le exp_one_lt_three.le _
       _ = _ := by norm_num
   intro N A hA h

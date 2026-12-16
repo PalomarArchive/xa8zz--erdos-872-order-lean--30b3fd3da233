@@ -253,7 +253,7 @@ theorem shortFirst_le_V_two (n : ℕ) : shortFirst n ≤ V 2 n := by
       let fallback := fun y => gameValueAux f true (applyMove p y)
       have hmin := Finset.min'_le ((legalMoves p).image fallback) (fallback x) (Finset.mem_image_of_mem _ hx)
       simpa [gameValueAux, show (legalMoves p).Nonempty from ⟨x,hx⟩, fallback] using (hmin.trans hv)
-    · simp only [gameValueAux, dif_neg hl]
+    · simp only [gameValueAux, dite_eq_right hl]
       exact Nat.zero_le _
 
 end OrderAudit

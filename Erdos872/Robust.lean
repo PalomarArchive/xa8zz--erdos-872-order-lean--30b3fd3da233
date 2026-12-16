@@ -311,7 +311,7 @@ noncomputable def robustVal (L : Finset ℕ) (p : Phase) : ℕ :=
   sInf {k : ℕ | SWin L p k}
 
 lemma SWin_robustVal (L : Finset ℕ) (p : Phase) : SWin L p (robustVal L p) :=
-  Nat.sInf_mem ⟨L.card, SWin_card L p⟩
+  Nat.sInf_mem (s := {k : ℕ | SWin L p k}) ⟨L.card, SWin_card L p⟩
 
 lemma robustVal_le_of_SWin {L : Finset ℕ} {p : Phase} {k : ℕ} (h : SWin L p k) :
     robustVal L p ≤ k :=

@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 872: Quantitative Bounds for Both Move Orders"
+  description: >-
+    Lean 4 formalization of quantitative bounds for the primitive-set
+    saturation game on {2, …, n}. For either player moving first, the
+    minimax length is at most C n / (1 + log n)^(1/5000) for one constant C
+    and all natural n, and at most n / (log n)^(1/10000) for sufficiently
+    large n. This rules out the proposed eventual linear lower bounds.
+    Finite weighted divisor sums give lower bounds for n ≥ 2. With
+    H = log log n, the length is eventually at least
+    n exp(log H · (log log H / log 2 − D)) / log n, with D = 10 for
+    Prolonger first and D = 12 for Shortener first. Each value eventually
+    exceeds every fixed positive multiple of n H^k / log n for each fixed
+    natural k. The bounds do not determine the exact order.
+  authors:
+    - "Om Buddhdev"
+  responsible_maintainers:
+    - "Om Buddhdev"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["91A46", "05C57", "11N37"]
+
+sources:
+  - title: "Some of my forgotten problems in number theory"
+    authors: ["Paul Erdős"]
+    type: paper
+    id: "10.46298/hrj.1992.125"
+    location: "https://doi.org/10.46298/hrj.1992.125"
+    relationship: background
+    note: >-
+      Hardy-Ramanujan Journal 15 (1992), pp. 34–50, especially p. 47.
+      Poses the game and the two lower-bound questions without specifying
+      which player moves first.
+  - title: "Erdős Problem #872"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "catalog editor"
+    type: other
+    location: "https://www.erdosproblems.com/872"
+    relationship: background
+    note: "Modern statement, numbering, turn-order caveat and links to earlier results."
+  - title: "Erdős Problem #872 discussion"
+    contributors:
+      - name: "Liam Price"
+        role: "posted the Prolonger-first 23/48 upper bound obtained with GPT-5.2 Pro"
+      - name: "Thomas F. Bloom"
+        role: "posted a semiprime lower-bound argument and commented on both move orders"
+      - name: "old-bielefelder"
+        role: "posted the maximal-prime-power argument for the lower bound on all completed plays"
+    type: web discussion
+    location: "https://www.erdosproblems.com/forum/thread/872"
+    relationship: background
+    note: "Earlier constant-factor upper bounds, lower-bound strategies, and the minimum size of a terminal primitive set."
+  - title: "Independence and domination in divisor graph and mod-difference graphs"
+    authors: ["S. Elsakhawy"]
+    type: paper
+    id: "10.1186/s42787-023-00159-0"
+    location: "https://doi.org/10.1186/s42787-023-00159-0"
+    relationship: background
+    note: "Theorem 2.3(i) gives a related prime-counting result in divisor-graph terminology."
+  - title: "Erdős Problem 872: the divisor-antichain game has o(n) guaranteed length"
+    authors: ["Om Buddhdev"]
+    type: paper
+    id: "10.5281/zenodo.21545919"
+    location: "https://doi.org/10.5281/zenodo.21545919"
+    relationship: background
+    note: >-
+      July 2026 manuscript for the Prolonger-first game. Its Lean proof uses
+      the problem-specific axiom A3_exceptional_set_estimate. The quantitative
+      development uses the robust-cone approach through Leung's development
+      and the later weighted proof, not that axiom.
+  - title: "An elementary log-power bound for Erdős #872"
+    authors: ["Om Buddhdev"]
+    type: other
+    location: "https://github.com/xa8zz/erdos-harness/blob/517ade9a9495c13c12e889a2a30cf04ded04002a/erdos-872/order-run/audit-63/lean/README.md"
+    relationship: adapts
+    note: >-
+      Pinned proof account for the quantitative both-starter upper bounds.
+      The submitted development ports the elementary weighted-root proof,
+      not the stronger matrix-based estimates in the surrounding audit.
+  - title: "Erdős #872 lower-bound audit"
+    authors: ["Om Buddhdev"]
+    type: other
+    location: "https://github.com/xa8zz/erdos-harness/blob/d935bf5e87e9ddee9989bf5b8e4feb7bfc46327d/erdos-872/order-run/audit-63/LOWER_AUDIT.md"
+    relationship: adapts
+    note: >-
+      Pinned account of the finite weighted target sums and uniform
+      growing-rank lower bounds for both starters. The submitted
+      development ports the kernel-checked bounds, not the entire audit.
+  - title: "A Sublinear Upper Bound for the Prolonger-First Primitive-Set Saturation Game (Disproof of Erdős Problem #872, Part (i))"
+    authors: ["Raditya Muhyidin Wijaya"]
+    type: paper
+    location: "https://github.com/deetilya/erdos-872-primitive-game/blob/2a1219f35fe173b0ae8ecf12e9cff60162dc94f6/paper/Erdos872_paper.tex"
+    relationship: background
+    note: >-
+      Separate charging and fixed-parameter CRT proof of sublinearity.
+      The earlier upper audit discusses a weighted extension of this
+      charging argument, but the proof ported here uses the weighted
+      root draft instead.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/ErdosProblems/872.lean#L1-L152"
+    relationship: builds-on
+    note: >-
+      Edwin Rosero's statement and finite minimax model in Google DeepMind's
+      Formal Conjectures PR #4226. This project retains its definitions
+      through the Prolonger-first L and changes only the initial turn
+      to define the Shortener-first value.
+  - id: "https://www.erdosproblems.com/forum/thread/872#post-6333"
+    relationship: other
+    note: "Pommeret's Lean bound for C-respecting plays, not a proof for unrestricted minimax by itself."
+  - id: "https://github.com/ilpauzner/formal-conjectures/blob/d9299da16287d2347e375d9eec253eec455bae75/FormalConjectures/ErdosProblems/872.lean#L1180"
+    relationship: other
+    note: "Ilia Pauzner's full minimax disproof of part (ii), linked by the merged Formal Conjectures PR #7054."
+  - id: "https://github.com/mnn31/erdos-lean/blob/5cb725981b3ad137103ef908eb6ecff9e7ed9bdf/ErdosLean/Erdos872.lean#L114"
+    relationship: other
+    note: "Manan G.'s formalization of the terminal-position prime-count lower bound; distinct from the minimax bounds here."
+  - id: "https://doi.org/10.5281/zenodo.21545890"
+    relationship: other
+    note: "Om Buddhdev's archived July 2026 Lean project; Erdos872.main was checked with the A3 exceptional-set estimate as a problem-specific axiom."
+  - id: "https://github.com/miraleung/formal-conjectures/blob/000affb1e9dbc719f8521dc0e4e5251e9c46dfbb/FormalConjectures/ErdosProblems/872.lean"
+    relationship: builds-on
+    note: >-
+      The game, arithmetic, and robust recursion modules include adapted
+      excerpts from this revision of Mira Leung's Formal Conjectures PR #8872.
+      Leung's work removes the July proof's analytic axiom for the qualitative result.
+  - id: "https://github.com/sntntHb/erdos-872-lean4/tree/8045a076f4872ec458ce5cb07a86a55457c56afe"
+    relationship: other
+    note: "Keito Takeyama's separate Lean development of L(n) = o(n), using a block-tree construction."
+  - id: "https://github.com/deetilya/erdos-872-primitive-game/blob/2a1219f35fe173b0ae8ecf12e9cff60162dc94f6/lean/Erdos872.erdos_872.parts.i.lean#L963"
+    relationship: other
+    note: "Raditya Muhyidin Wijaya's separate Lean disproof of part (i) accompanying the charging argument."
+  - id: "https://github.com/xa8zz/erdos-harness/blob/517ade9a9495c13c12e889a2a30cf04ded04002a/erdos-872/order-run/audit-63/lean/Power/Upper.lean"
+    relationship: adapts
+    note: "Direct Lean antecedent for the three quantitative upper-bound declarations."
+  - id: "https://github.com/xa8zz/erdos-harness/blob/d935bf5e87e9ddee9989bf5b8e4feb7bfc46327d/erdos-872/order-run/audit-63/Lower.lean"
+    relationship: adapts
+    note: "Direct Lean antecedent for the Prolonger-first sum and the two families of asymptotic lower bounds."
+  - id: "https://github.com/xa8zz/erdos-harness/tree/d935bf5e87e9ddee9989bf5b8e4feb7bfc46327d/erdos-872/order-run/a4-verify/lean/OrderAudit"
+    relationship: adapts
+    note: "Direct Lean antecedent for the finite strategy proofs, including the Shortener-first weighted sum."
+
+status:
+  scope: >-
+    The quantitative upper and lower bounds concern optimal play from the
+    empty board for each initial turn. The all-n upper bound includes the
+    empty boards n = 0 and n = 1. The two finite weighted-sum lower bounds
+    require n ≥ 2. Both negative answers to the original lower-bound
+    questions are stated for Prolonger first. The proof counts exclude
+    the eleven deliberate theorem placeholders in Challenge.lean,
+    which is not imported by Solution. The development does not prove an exact asymptotic,
+    the stronger decimal log-saving exponents from the upper audit, or the
+    full strict-comparison and exponent-equality results discussed in the
+    antecedent research.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos872.both_log_bound"
+    - declaration: "Erdos872.both_log_power"
+    - declaration: "Erdos872.L_log_power"
+    - declaration: "Erdos872.not_eventually_linear"
+    - declaration: "Erdos872.not_eventually_half"
+    - declaration: "OrderAudit.upper_half_real"
+    - declaration: "OrderAudit.shortFirst_sum"
+    - declaration: "OrderAudit.growing_rank_lower"
+    - declaration: "OrderAudit.short_growing_rank_lower"
+    - declaration: "OrderAudit.dominates_loglog"
+    - declaration: "OrderAudit.short_dominates_loglog"
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra", "GPT-6.2 Sol"]
+      tool_setup: >-
+        Human-directed AI assistance with strategy and proof discovery,
+        mathematical and statement audits, Lean proof development,
+        porting the proofs, and documenting the sources.
+    - method: manual
+      tool_setup: "Om Buddhdev (GitHub: xa8zz) directed the research and is responsible for the formalization."
+  notes: >-
+    The July manuscript separately discloses GPT-5.4, GPT-5.5, GPT-5.6 Pro,
+    Claude Opus 4.8 and Claude Fable 5. The antecedent formalizations'
+    authors disclose their own AI assistance; see the related-work citations.
+
+fidelity:
+  divergences: >-
+    Erdős does not prescribe an initial player; the formalization separates
+    the two move orders. It retains the Formal Conjectures convention for
+    L(n) and studies a second value with the initial turn reversed.
+    The quantitative bounds strengthen the earlier qualitative results.
+    For the Prolonger-first corollaries, part (i) is the negation of
+    the proposed positive linear lower bound. The cited Formal Conjectures
+    statement of part (ii) already negates the proposed near-half bound.
+    No priority claim is made.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The upper and lower audits cited above examined the source proofs.
+    The eleven listed results were built and their axiom dependencies
+    checked in the standalone Lean 4.33.1 development and on Lean 4.37.0.
+    In both builds each uses exactly propext, Classical.choice and
+    Quot.sound. These checks are not independent human peer review.
+
+acknowledgements: >-
+  Paul Erdős for the problem, Thomas F. Bloom for the problem catalog and
+  discussion, Edwin Rosero for the Formal Conjectures game specification,
+  Mira Leung for the robust recursion, and the Lean and Mathlib contributors.

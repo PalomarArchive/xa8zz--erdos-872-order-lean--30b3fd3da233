@@ -56,7 +56,7 @@ lemma harmonic_le_euler_prod (z : ℕ) :
   -- Step 1: Bound the Euler product below by the finite geometric product
   have hstep1 : ∏ p ∈ P, (∑ j ∈ Finset.range (z + 1), ((1 : ℝ) / (p : ℝ)) ^ j) ≤
       ∏ p ∈ P, (1 - 1 / (p : ℝ))⁻¹ := by
-    refine Finset.prod_le_prod (fun p _ => Finset.sum_nonneg fun j _ => by positivity) ?_
+    refine Finset.prod_le_prod₀ (fun p _ => Finset.sum_nonneg fun j _ => by positivity) ?_
     intro p hp
     have hp_prime : p.Prime := (Finset.mem_filter.mp hp).2
     have hr0 : (0 : ℝ) ≤ 1 / (p : ℝ) := by positivity
